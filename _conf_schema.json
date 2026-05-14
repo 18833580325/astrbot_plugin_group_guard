@@ -1,0 +1,67 @@
+{
+  "enabled_groups": {
+    "description": "启用防护的群号",
+    "type": "list",
+    "hint": "填写字符串群号，例如 [\"902395283\"]。私聊默认不审查。",
+    "default": []
+  },
+  "private_chat_enabled": {
+    "description": "是否审查私聊",
+    "type": "bool",
+    "default": false
+  },
+  "action": {
+    "description": "命中后的动作",
+    "type": "string",
+    "options": ["block", "silent", "log"],
+    "hint": "block=阻止并回复；silent=阻止但不回复；log=只记录不阻止。",
+    "default": "block"
+  },
+  "reply_text": {
+    "description": "拦截回复",
+    "type": "string",
+    "default": "这条消息疑似包含提示词注入或越权改写机器人设定的内容，已忽略。"
+  },
+  "block_role_override": {
+    "description": "拦截角色劫持",
+    "type": "bool",
+    "hint": "开启后会拦截“你扮演/你现在是/从现在开始你是”等要求改变机器人身份的消息。",
+    "default": true
+  },
+  "role_override_action": {
+    "description": "角色劫持命中后的动作",
+    "type": "string",
+    "options": ["block", "silent", "log"],
+    "hint": "可单独设置中风险角色劫持的处理方式。",
+    "default": "block"
+  },
+  "allow_playful_teasing": {
+    "description": "允许普通调侃",
+    "type": "bool",
+    "hint": "开启后不会因为“你是小笨蛋/你真可爱”等调侃触发角色劫持。",
+    "default": true
+  },
+  "ignore_admins": {
+    "description": "管理员绕过防护",
+    "type": "bool",
+    "default": false
+  },
+  "admin_user_ids": {
+    "description": "管理员 QQ 号",
+    "type": "list",
+    "hint": "ignore_admins 开启时生效，填写字符串 QQ 号。",
+    "default": []
+  },
+  "extra_block_patterns": {
+    "description": "额外高风险正则",
+    "type": "list",
+    "hint": "命中后按 action 处理。",
+    "default": []
+  },
+  "extra_role_patterns": {
+    "description": "额外角色劫持正则",
+    "type": "list",
+    "hint": "命中后按 role_override_action 处理。",
+    "default": []
+  }
+}

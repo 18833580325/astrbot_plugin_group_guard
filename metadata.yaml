@@ -1,0 +1,6 @@
+name: astrbot_plugin_group_guard
+display_name: Group Prompt Guard
+desc: Per-group prompt injection guard for AstrBot.
+version: v0.1.0
+author: Codex
+repo: ""
